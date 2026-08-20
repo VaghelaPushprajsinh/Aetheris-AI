@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#020B1C" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#087CFF" stroke-width="2" stroke-opacity="0.6" />
+  <!-- Diagonal Accent Line -->
+  <path d="M8 56L56 8" stroke="#087CFF" stroke-width="2" stroke-opacity="0.3" stroke-dasharray="4 4" />
+  <!-- Monogram P with Code brackets -->
+  <path d="M22 44V20H32C37.5228 20 42 24.4772 42 30C42 35.5228 37.5228 40 32 40H22" stroke="#087CFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gold dot accent -->
+  <circle cx="34" cy="30" r="3.5" fill="#FFC928" />
+  <!-- Code bracket hint -->
+  <path d="M14 26L8 32L14 38" stroke="#FFC928" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 26L56 32L50 38" stroke="#087CFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
