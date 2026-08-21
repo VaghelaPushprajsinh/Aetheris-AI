@@ -1,6 +1,18 @@
 {
   "conversations": [
     {
+      "id": "conv_1787314664056_91o1r3",
+      "title": "New Conversation",
+      "createdAt": "2026-08-21T12:17:44.058Z",
+      "updatedAt": "2026-08-21T12:17:44.058Z",
+      "isPinned": false,
+      "isArchived": false,
+      "model": "gemini-3.5-flash",
+      "mode": "chat",
+      "projectId": null,
+      "messages": []
+    },
+    {
       "id": "conv_1787313374831_r5076k",
       "title": "New Conversation",
       "createdAt": "2026-08-21T11:56:14.831Z",

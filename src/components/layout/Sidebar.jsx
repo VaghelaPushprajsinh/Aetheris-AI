@@ -3,7 +3,7 @@ import {
   Plus, MessageSquare, Search, Pin, Archive, Trash2, Edit2, 
   Share2, Download, Folder, BookOpen, Settings, ShieldCheck, 
   LogOut, Sparkles, ChevronDown, ChevronRight, Moon, Sun, Layers,
-  PanelLeftClose, PanelLeft, Bot, Compass, Code, Image as ImageIcon
+  PanelLeftClose, PanelLeft, Bot, Compass, Code, Image as ImageIcon, X
 } from 'lucide-react';
 import { useAI } from '../../context/AIContext';
 import { useAuth } from '../../context/AuthContext';
@@ -78,26 +78,27 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
       {/* Mobile Backdrop */}
       {mobileOpen && (
         <div 
-          className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-black/75 backdrop-blur-sm z-40 lg:hidden animate-in fade-in duration-200"
           onClick={onCloseMobile}
         />
       )}
 
       <aside className={`
-        fixed top-0 bottom-0 left-0 z-40
+        fixed top-0 bottom-0 left-0 z-50 lg:z-40
         w-72 bg-dark-900 border-r border-dark-border flex flex-col
-        transition-all duration-300 ease-in-out
-        ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0 lg:w-20'}
-        ${mobileOpen ? 'translate-x-0 !w-72' : ''}
+        transition-transform duration-300 ease-in-out
+        ${mobileOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'}
+        lg:translate-x-0
+        ${sidebarOpen ? 'lg:w-72' : 'lg:w-20'}
       `}>
         
         {/* Top Header / Branding */}
         <div className="p-4 border-b border-dark-border flex items-center justify-between">
           <div 
-            onClick={() => createNewConversation('chat')}
+            onClick={() => { createNewConversation('chat'); if (onCloseMobile) onCloseMobile(); }}
             className="flex items-center space-x-3 cursor-pointer group"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 p-0.5 shadow-glow-cyan flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 p-0.5 shadow-glow-cyan flex items-center justify-center shrink-0">
               <div className="w-full h-full bg-dark-950 rounded-[10px] flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-cyan-400 group-hover:rotate-12 transition-transform duration-300" />
               </div>
@@ -112,12 +113,22 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
             )}
           </div>
 
+          {/* Desktop Toggle Button */}
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
             className="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-dark-800 transition-colors"
             title={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
           >
             {sidebarOpen ? <PanelLeftClose className="w-4 h-4" /> : <PanelLeft className="w-4 h-4" />}
+          </button>
+
+          {/* Mobile Close Button */}
+          <button
+            onClick={onCloseMobile}
+            className="lg:hidden p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-dark-800 transition-colors"
+            title="Close sidebar"
+          >
+            <X className="w-5 h-5" />
           </button>
         </div>
 
@@ -179,7 +190,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
               {projectsExpanded && (
                 <div className="space-y-0.5 pl-1">
                   <button
-                    onClick={() => setActiveProjectId(null)}
+                    onClick={() => { setActiveProjectId(null); if (onCloseMobile) onCloseMobile(); }}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between transition-colors ${
                       activeProjectId === null 
                         ? 'bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-medium' 
@@ -192,7 +203,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
                   {projects.map(proj => (
                     <button
                       key={proj.id}
-                      onClick={() => setActiveProjectId(proj.id)}
+                      onClick={() => { setActiveProjectId(proj.id); if (onCloseMobile) onCloseMobile(); }}
                       className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between transition-colors ${
                         activeProjectId === proj.id 
                           ? 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-medium' 
@@ -262,7 +273,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
         {(sidebarOpen || mobileOpen) && (
           <div className="p-3 border-t border-dark-border/80 space-y-1 bg-dark-950/40">
             <button
-              onClick={() => setPromptLibraryOpen(true)}
+              onClick={() => { setPromptLibraryOpen(true); if (onCloseMobile) onCloseMobile(); }}
               className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300 hover:bg-dark-800 hover:text-white transition-colors"
             >
               <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
@@ -271,7 +282,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
             </button>
 
             <button
-              onClick={() => setSettingsOpen(true)}
+              onClick={() => { setSettingsOpen(true); if (onCloseMobile) onCloseMobile(); }}
               className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300 hover:bg-dark-800 hover:text-white transition-colors"
             >
               <Settings className="w-3.5 h-3.5 text-indigo-400" />
@@ -280,7 +291,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
 
             {user?.role === 'admin' && (
               <button
-                onClick={() => setAdminOpen(true)}
+                onClick={() => { setAdminOpen(true); if (onCloseMobile) onCloseMobile(); }}
                 className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-amber-300/90 hover:bg-amber-500/10 hover:text-amber-300 transition-colors"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
@@ -302,7 +313,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
               <div className="overflow-hidden">
                 <p className="text-xs font-semibold text-white truncate">{user?.name || 'Explorer'}</p>
                 <p 
-                  onClick={() => setPricingModalOpen(true)}
+                  onClick={() => { setPricingModalOpen(true); if (onCloseMobile) onCloseMobile(); }}
                   className="text-[10px] text-cyan-400 font-mono truncate hover:underline cursor-pointer flex items-center gap-1"
                 >
                   <Sparkles className="w-2.5 h-2.5" />
@@ -325,6 +336,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
                 onClick={() => {
                   if (user?.isGuest) setAuthModalOpen(true);
                   else logout();
+                  if (onCloseMobile) onCloseMobile();
                 }}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-dark-800 transition-colors"
                 title={user?.isGuest ? "Sign In" : "Log Out"}
