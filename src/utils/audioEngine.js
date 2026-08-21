@@ -1,24 +1,110 @@
-// Web Audio API Sound Engine for interactive music playback & Naadshilp resonator
+// ============================================================================
+// NAADSHILP PRO AUDIO ENGINE & WEB AUDIO API VISUALIZER BRIDGE
+// ============================================================================
 
-let audioCtx = null;
-let activeNodes = [];
-let melodyInterval = null;
+let audioContext = null;
+let analyserNode = null;
+let sourceNode = null;
+let synthGainNode = null;
+let synthInterval = null;
+let activeOscillators = [];
 
-function getAudioContext() {
-  if (!audioCtx) {
+export function getAudioContext() {
+  if (!audioContext && typeof window !== 'undefined') {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (AudioContextClass) {
-      audioCtx = new AudioContextClass();
+      audioContext = new AudioContextClass();
     }
   }
-  if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume();
+  if (audioContext && audioContext.state === 'suspended') {
+    audioContext.resume();
   }
-  return audioCtx;
+  return audioContext;
 }
 
-// Play a single melodic note with realistic attack and exponential decay
-export function playNote(freq, duration = 1.2, type = 'sine', volume = 0.12) {
+export function connectAudioElement(audioElement) {
+  if (!audioElement || typeof window === 'undefined') return null;
+  const ctx = getAudioContext();
+  if (!ctx) return null;
+
+  try {
+    if (!analyserNode) {
+      analyserNode = ctx.createAnalyser();
+      analyserNode.fftSize = 128;
+      analyserNode.smoothingTimeConstant = 0.85;
+    }
+
+    if (!sourceNode) {
+      sourceNode = ctx.createMediaElementSource(audioElement);
+      sourceNode.connect(analyserNode);
+      analyserNode.connect(ctx.destination);
+    }
+    return analyserNode;
+  } catch (err) {
+    // MediaElementSource might already be connected
+    return analyserNode;
+  }
+}
+
+export function getAnalyserNode() {
+  return analyserNode;
+}
+
+export function getFrequencyData(bufferLength = 64) {
+  if (!analyserNode) {
+    // Generate organic simulated frequency values if analyser is not yet active
+    const data = new Uint8Array(bufferLength);
+    const now = Date.now() / 300;
+    for (let i = 0; i < bufferLength; i++) {
+      const val = (Math.sin(now + i * 0.3) * 0.5 + 0.5) * (Math.cos(now * 0.5 + i * 0.2) * 0.5 + 0.5) * 200 + 40;
+      data[i] = Math.floor(Math.max(10, Math.min(255, val)));
+    }
+    return data;
+  }
+
+  const dataArray = new Uint8Array(analyserNode.frequencyBinCount);
+  analyserNode.getByteFrequencyData(dataArray);
+  return dataArray.slice(0, bufferLength);
+}
+
+// 432Hz Sacred Natural Harmonic Resonator
+export function trigger432HzResonator(onFinish) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  try {
+    const baseFreq = 432; // Sacred harmonic fundamental
+    const harmonics = [baseFreq, baseFreq * 1.5, baseFreq * 2]; // 432Hz, 648Hz, 864Hz
+
+    harmonics.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = idx === 0 ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+      const peakVol = idx === 0 ? 0.16 : 0.08;
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(peakVol, ctx.currentTime + 0.4);
+      gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 3.6);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start();
+      osc.stop(ctx.currentTime + 3.7);
+    });
+
+    if (onFinish) {
+      setTimeout(onFinish, 3700);
+    }
+  } catch (e) {
+    console.error("432Hz audio trigger error:", e);
+  }
+}
+
+// Procedural Melodic Synth Tone for Sound Lab preview
+export function playChimeTone(freq = 432, duration = 0.8) {
   const ctx = getAudioContext();
   if (!ctx) return;
 
@@ -26,12 +112,11 @@ export function playNote(freq, duration = 1.2, type = 'sine', volume = 0.12) {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
 
-    osc.type = type;
+    osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, ctx.currentTime);
 
-    // Warm envelope: soft attack, natural release
     gain.gain.setValueAtTime(0.001, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.05);
     gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
 
     osc.connect(gain);
@@ -39,98 +124,7 @@ export function playNote(freq, duration = 1.2, type = 'sine', volume = 0.12) {
 
     osc.start();
     osc.stop(ctx.currentTime + duration + 0.05);
-
-    activeNodes.push(osc);
-    osc.onended = () => {
-      activeNodes = activeNodes.filter(n => n !== osc);
-    };
   } catch (err) {
-    console.error("Audio error:", err);
-  }
-}
-
-// Play a full melodic harmonic sequence for the active track
-export function startTrackAudio(trackIndex = 0, isMuted = false) {
-  stopTrackAudio();
-  if (isMuted) return;
-
-  const ctx = getAudioContext();
-  if (!ctx) return;
-
-  // 3 distinct melodic scale sequences for Pushpraj's 3 songs
-  const melodies = [
-    // Track 1: Chaand Ke Saaye Mein (Romantic Melodic Pentatonic)
-    [261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66], 
-    // Track 2: Teri Yaadon Mein (Soulful Emotive Minor Progression)
-    [220.00, 261.63, 329.63, 392.00, 440.00, 349.23, 329.63, 261.63],
-    // Track 3: Tere Bina Khoya Khoya (Deep Acoustic Longing Cadence)
-    [196.00, 246.94, 293.66, 392.00, 329.63, 293.66, 246.94, 220.00]
-  ];
-
-  const scale = melodies[trackIndex % melodies.length];
-  let noteIndex = 0;
-
-  // Play initial chord note immediately
-  playNote(scale[0], 1.6, 'triangle', 0.15);
-
-  melodyInterval = setInterval(() => {
-    noteIndex = (noteIndex + 1) % scale.length;
-    const freq = scale[noteIndex];
-    // Alternate between triangle and sine for acoustic warmth
-    playNote(freq, 1.4, noteIndex % 2 === 0 ? 'triangle' : 'sine', 0.14);
-
-    // Add gentle sub-bass root on every 4th note
-    if (noteIndex % 4 === 0) {
-      playNote(freq / 2, 2.0, 'sine', 0.08);
-    }
-  }, 480);
-}
-
-export function stopTrackAudio() {
-  if (melodyInterval) {
-    clearInterval(melodyInterval);
-    melodyInterval = null;
-  }
-  activeNodes.forEach(node => {
-    try {
-      node.stop();
-    } catch (e) {}
-  });
-  activeNodes = [];
-}
-
-// 432Hz Harmonic Resonator for Naadshilp
-export function playNaadshilpResonator(onComplete) {
-  const ctx = getAudioContext();
-  if (!ctx) return;
-
-  try {
-    const rootFreq = 432; // Sacred harmonic frequency
-    const harmonics = [432, 432 * 1.5, 432 * 2]; // Fundamental + fifth + octave
-
-    harmonics.forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = i === 0 ? 'sine' : 'triangle';
-      osc.frequency.setValueAtTime(freq, ctx.currentTime);
-
-      const vol = i === 0 ? 0.14 : 0.06;
-      gain.gain.setValueAtTime(0.001, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + 0.6);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 3.8);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + 3.9);
-    });
-
-    if (onComplete) {
-      setTimeout(onComplete, 3800);
-    }
-  } catch (err) {
-    console.error("Resonator error:", err);
+    console.error("Chime error:", err);
   }
 }

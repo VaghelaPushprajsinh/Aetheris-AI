@@ -1,69 +1,90 @@
-# Vaghela Pushprajsinh — Personal Portfolio & Creative Suite
+# 🌌 AETHERIS AI OS — Autonomous Intelligence Operating System
 
-> **CODE. CREATE. ELEVATE.**  
-> *Building Smart Solutions | Writing Timeless Songs | Creating Real Impact*
-
-A modern, interactive, high-performance personal portfolio website for **Vaghela Pushprajsinh** — BCA Student, Entrepreneur, Songwriter, and Technology Enthusiast.
+> Production-ready, futuristic AI Agent web application and neural workspace powered by Google Gemini 3.5 & 3.6 Flash models, Express backend, React 19, Tailwind CSS, and Server-side Neural Voice Streaming.
 
 ---
 
-## 🌟 Key Highlights
+## ✨ Features Overview
 
-- **⚡ Modern Tech Stack**: React 18 + Vite + Tailwind CSS + Lucide Icons + Canvas Confetti.
-- **🎨 Visual Identity**: Deep Navy (`#020B1C`), Dark Blue (`#06152E`), Electric Blue (`#087CFF`), and Gold (`#FFC928`).
-- **🎵 Beyond Code (Interactive Audio Vault)**:
-  - Custom HTML5 audio player streaming real recorded tracks:
-    1. *TU ABHI YAHI HAI*
-    2. *FRACTURED FREQUENCY*
-    3. *ALAKH NIRANJAN*
-  - Animated equalizer waveforms, scrubbable progress bar, volume controls, and lyric sheet modals.
-- **✨ Naadshilp (Where Sound Meets Branding)**:
-  - Venture spotlight with official logo emblem, 432Hz harmonic signature audio player, and B2B/B2C service breakdowns.
-- **💻 Engineered Projects Showcase**:
-  - Full-featured project catalog (Vendor Bridge, Jarvis, Hospital Management System, Contact Management System, Student Management System, Smart Classroom Scheduler) with deep-dive technical architecture modals.
-- **🏆 Hackathon & Leadership Record**:
-  - Smart India Hackathon (SIH), Impacthon @ KSV, Odoo Hackathon.
-- **📬 Direct Inbox Contact System**:
-  - Contact form with FormSubmit integration, 1-click Web Gmail composer, and direct social channel buttons.
+### 1. 🤖 Main AI Chat & Multi-Turn Reasoning
+- **Full-Stack Streaming**: Word-by-word Server-Sent Events (SSE) token streaming via Google Gemini 3.5/3.6 Flash.
+- **Rich AI Output**: LaTeX Mathematical formulas ($E=mc^2$), GFM Tables, Tasklists, and callout blocks.
+- **Syntax Highlighting**: Syntax-highlighted code blocks across 10+ programming languages with Copy, Download, and Run in Sandbox.
+- **Collapsible Reasoning**: Chain-of-Thought thinking drawers ("Thought for 2.4s...").
+- **Conversation Management**: New Chat, Rename, Pin, Archive, Delete, Search, and Multi-turn history.
+
+### 2. 🎙️ High-Definition Neural Voice Engine
+- **Server-Side MP3 Audio Streaming (`/api/tts`)**: Direct, clear, natural human-like voice synthesis that works on 100% of browsers and devices.
+- **Continuous Multi-Dialect STT**: Speech recognition supporting Indian English, Hindi, and US English.
+- **Hands-Free 2-Way Voice HUD**: Auto-submits on speech pauses, streams AI reasoning, reads answers aloud, and seamlessly resumes listening.
+- **Instant Audio Tone Feedback**: Web Audio API melodic chimes on mic start and test.
+
+### 3. ⚡ Autonomous AI Agent Mode
+- **6-Stage Visual Execution Pipeline**: `Planning` → `Searching` → `Analyzing` → `Creating` → `Verifying` → `Completed`.
+- **Live Tool Log Telemetry**: Real-time inspection of tool inputs, results, and progress indicators.
+
+### 4. 🌐 Deep Web Research & Real Search
+- **Live Web Engine**: Real-time queries to search providers and verified web sources.
+- **Citation Badges & Footnotes**: Clickable source links, domain verification, and snippet previews.
+- **Deep Research Whitepaper Generator**: Multi-query search iterator that synthesizes structured research reports.
+
+### 5. 💻 Interactive Code Assistant & Sandbox
+- **Dedicated IDE View**: Split-pane code editor with language switching (JS, TS, Python, HTML/CSS, SQL).
+- **Client-Side Live Sandbox**: Isolated execution runner with live console log capture.
+
+### 6. 🎨 AI Visual Concept Studio
+- **Prompt Enhancer**: Automatically expands prompts with photographic, cyberpunk, anime, or 3D render styles.
+- **Configurable Aspect Ratios**: 1:1 Square, 16:9 Landscape, 9:16 Portrait, 4:3 Standard.
+- **Gallery & Remix History**: Instant downloading and prompt remixing.
+
+### 7. 🧠 Persistent User Memory & Workspaces
+- **Memory Management**: View, add, delete, clear, and toggle saved memory facts.
+- **Project Workspaces**: Create isolated workspaces with custom system instructions and file scopes.
+- **Prompt Library**: 24+ curated starter prompts across 8 domains.
 
 ---
 
-## 🚀 Getting Started
+## 🔒 Security Architecture
 
-### Prerequisites
-- Node.js (v18 or higher)
-- npm or yarn
+> [!IMPORTANT]
+> - The Google Gemini API key is stored **server-side only** in `.env` (`GEMINI_API_KEY`) and is **never** bundled or transmitted to client browser JavaScript.
+> - All AI requests route through the backend proxy (`/api/chat/stream`, `/api/chat/agent/stream`, `/api/tts`).
+> - No secrets or API keys are stored in `localStorage`.
 
-### Installation
+---
+
+## 🚀 Quick Start & Development
+
+### 1. Install Dependencies
 ```bash
-# Clone the repository
-git clone https://github.com/VaghelaPushprajsinh/portfoliowebsite.git
-
-# Navigate to project directory
-cd portfoliowebsite
-
-# Install dependencies
 npm install
+```
 
-# Start local development server
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env` and provide your Gemini API key:
+```bash
+cp .env.example .env
+```
+
+Make sure `.env` contains:
+```env
+PORT=3001
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+### 3. Start Development Servers (Backend + Frontend)
+```bash
 npm run dev
 ```
-
-### Build for Production
-```bash
-npm run build
-```
+- **Backend API**: `http://localhost:3001`
+- **Frontend App**: `http://localhost:3000`
 
 ---
 
-## 🌐 Connect & Follow
-- **Email**: [pushprajvaghela06@gmail.com](mailto:pushprajvaghela06@gmail.com)
-- **Naadshilp Email**: [naadshilpofficial@gmail.com](mailto:naadshilpofficial@gmail.com)
-- **LinkedIn**: [Vaghela Pushprajsinh](https://www.linkedin.com/in/vaghela-pushprajsinh-undefined-ba864737a/)
-- **GitHub**: [@VaghelaPushprajsinh](https://github.com/VaghelaPushprajsinh)
-- **Instagram**: [@alfaaz.__.writes](https://www.instagram.com/alfaaz.__.writes/)
-- **Naadshilp Instagram**: [@naadshilp](https://www.instagram.com/naadshilp/)
-- **Spotify**: [Pushprajsinh on Spotify](https://open.spotify.com/artist/6bMW40Tee0xETdLvQ1tcxK)
+## 🌐 Deploying to Vercel
 
----
-*Crafted with precision, code, and soul.*
+1. Push your repository to GitHub.
+2. Go to [vercel.com](https://vercel.com) and import your repo.
+3. In **Environment Variables**, add:
+   - `GEMINI_API_KEY`: `your_gemini_api_key`
+4. Click **Deploy**! The included `vercel.json` and `api/index.js` automatically configure the frontend and serverless API endpoints.
