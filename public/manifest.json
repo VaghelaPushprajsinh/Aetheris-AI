@@ -1,0 +1,18 @@
+{
+  "short_name": "Aetheris AI",
+  "name": "Aetheris AI OS — Autonomous Intelligence Operating System",
+  "description": "Next-generation AI agent workspace and operating system powered by Google Gemini with live voice, agent reasoning, and deep research.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2306070a' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'></polygon><polyline points='2 17 12 22 22 17'></polyline><polyline points='2 12 12 17 22 12'></polyline></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#06070a",
+  "theme_color": "#06070a",
+  "display": "standalone",
+  "orientation": "portrait-primary"
+}

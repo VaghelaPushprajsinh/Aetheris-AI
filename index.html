@@ -3,13 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'></polygon><polyline points='2 17 12 22 22 17'></polyline><polyline points='2 12 12 17 22 12'></polyline></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Responsive Viewport Meta for All Devices (Mobile, Tablet, Foldable, Desktop) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    
+    <!-- PWA & Mobile Web App Meta -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#06070a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Aetheris AI" />
+    <meta name="format-detection" content="telephone=no" />
     
     <!-- Primary Meta Tags -->
     <title>AETHERIS AI — Autonomous Intelligence Operating System</title>
     <meta name="title" content="AETHERIS AI — Autonomous Intelligence Operating System" />
     <meta name="description" content="Aetheris is a next-generation AI agent workspace and operating system powered by Google Gemini. Featuring multi-turn chat, autonomous agent workflows, deep web research, code execution, multimodal intelligence, and voice HUD." />
-    <meta name="theme-color" content="#06070a" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -24,7 +34,7 @@
     <!-- KaTeX CSS for LaTeX Mathematical Equations -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
   </head>
-  <body class="bg-[#06070a] text-slate-100 font-body antialiased selection:bg-cyan-500/20 selection:text-cyan-300 overflow-x-hidden">
+  <body class="bg-[#06070a] text-slate-100 font-body antialiased selection:bg-cyan-500/20 selection:text-cyan-300 overflow-x-hidden touch-manipulation">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

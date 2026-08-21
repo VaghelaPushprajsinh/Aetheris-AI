@@ -133,56 +133,56 @@ export default function VoiceModal({ isOpen, onClose }) {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-dark-950/95 backdrop-blur-2xl flex flex-col items-center justify-between p-6 sm:p-10 animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-50 bg-dark-950/95 backdrop-blur-2xl flex flex-col items-center justify-between p-4 sm:p-8 md:p-10 pb-safe pt-safe overflow-y-auto animate-in fade-in duration-300">
       
       {/* Top Header */}
-      <div className="w-full max-w-4xl flex items-center justify-between">
-        <div className="flex items-center space-x-2.5">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 p-0.5 shadow-glow-cyan flex items-center justify-center">
-            <Sparkles className="w-4 h-4 text-cyan-400" />
+      <div className="w-full max-w-4xl flex items-center justify-between gap-2 mb-2">
+        <div className="flex items-center space-x-2 sm:space-x-2.5">
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 p-0.5 shadow-glow-cyan flex items-center justify-center shrink-0">
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white font-heading tracking-wider">
-              AETHERIS VOICE INTELLIGENCE HUD
+            <h3 className="text-xs sm:text-sm font-bold text-white font-heading tracking-wider truncate max-w-[170px] sm:max-w-none">
+              AETHERIS VOICE HUD
             </h3>
-            <p className="text-[10px] text-cyan-400 font-mono">CONTINUOUS 2-WAY CONVERSATIONAL AUDIO</p>
+            <p className="text-[9px] sm:text-[10px] text-cyan-400 font-mono hidden xs:block">2-WAY NEURAL CONVERSATION</p>
           </div>
         </div>
 
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-1.5 sm:space-x-2">
           {/* Test Sound Button */}
           <button
             onClick={testAudioOutput}
-            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-dark-900 border border-dark-border hover:border-cyan-500/40 text-slate-300 hover:text-cyan-300 text-xs font-mono transition-colors"
+            className="flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-dark-900 border border-dark-border hover:border-cyan-500/40 text-slate-300 hover:text-cyan-300 text-[11px] sm:text-xs font-mono transition-colors"
             title="Test Speaker / Audio Speech"
           >
             <PlayCircle className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Test Sound</span>
+            <span className="hidden xs:inline">Test Sound</span>
           </button>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl bg-dark-900 border border-dark-border text-slate-400 hover:text-white hover:border-cyan-500/40 transition-colors"
+            className="p-1.5 sm:p-2 rounded-xl bg-dark-900 border border-dark-border text-slate-400 hover:text-white hover:border-cyan-500/40 transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
       </div>
 
       {/* Center Glowing Neural Orb & Visualizer */}
-      <div className="flex flex-col items-center justify-center my-auto text-center max-w-xl w-full">
+      <div className="flex flex-col items-center justify-center my-auto text-center max-w-xl w-full py-2">
         
         {permissionError && (
-          <div className="mb-6 p-3.5 rounded-2xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs flex items-center space-x-2 shadow-lg">
+          <div className="mb-4 sm:mb-6 p-3 sm:p-3.5 rounded-2xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs flex items-center space-x-2 shadow-lg">
             <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
             <span>{permissionError}</span>
           </div>
         )}
 
         {/* Pulsing Neural Sphere */}
-        <div className="relative mb-6 cursor-pointer" onClick={isListening ? stopAll : startListening}>
+        <div className="relative mb-4 sm:mb-6 cursor-pointer" onClick={isListening ? stopAll : startListening}>
           <div className={`
-            w-40 h-40 sm:w-48 sm:h-48 rounded-full flex items-center justify-center transition-all duration-700
+            w-32 h-32 xs:w-36 xs:h-36 sm:w-48 sm:h-48 rounded-full flex items-center justify-center transition-all duration-700
             ${voiceStatus === 'listening' 
               ? 'bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 shadow-glow-cyan scale-105 animate-pulse-orb' 
               : voiceStatus === 'speaking'
@@ -191,15 +191,15 @@ export default function VoiceModal({ isOpen, onClose }) {
               ? 'bg-gradient-to-tr from-amber-500 via-orange-600 to-rose-600 shadow-glow-gold animate-spin-slow'
               : 'bg-dark-900 border-2 border-slate-700 opacity-80'}
           `}>
-            <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-dark-950/90 backdrop-blur-md flex items-center justify-center shadow-inner">
+            <div className="w-24 h-24 xs:w-28 xs:h-28 sm:w-36 sm:h-36 rounded-full bg-dark-950/90 backdrop-blur-md flex items-center justify-center shadow-inner">
               {voiceStatus === 'listening' ? (
-                <Mic className="w-12 h-12 text-cyan-300 animate-pulse" />
+                <Mic className="w-8 h-8 sm:w-12 sm:h-12 text-cyan-300 animate-pulse" />
               ) : voiceStatus === 'speaking' ? (
-                <Volume2 className="w-12 h-12 text-pink-300 animate-bounce" />
+                <Volume2 className="w-8 h-8 sm:w-12 sm:h-12 text-pink-300 animate-bounce" />
               ) : voiceStatus === 'thinking' ? (
-                <Sparkles className="w-12 h-12 text-amber-300 animate-spin" />
+                <Sparkles className="w-8 h-8 sm:w-12 sm:h-12 text-amber-300 animate-spin" />
               ) : (
-                <MicOff className="w-10 h-10 text-slate-500" />
+                <MicOff className="w-7 h-7 sm:w-10 sm:h-10 text-slate-500" />
               )}
             </div>
           </div>

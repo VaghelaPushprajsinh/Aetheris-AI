@@ -5,10 +5,16 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    height: 100%;
   }
   
   body {
     @apply bg-[#06070a] text-slate-200 font-body antialiased selection:bg-cyan-500/20 selection:text-cyan-300;
+    min-height: 100%;
+    min-height: -webkit-fill-available;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* Custom Modern Luxury Dark Scrollbar */
@@ -29,6 +35,20 @@
 }
 
 @layer utilities {
+  /* Safe Area Insets for Mobile/Notch Displays */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 1rem);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 1rem);
+  }
+  .pl-safe {
+    padding-left: env(safe-area-inset-left, 0px);
+  }
+  .pr-safe {
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
   .glass-panel {
     background: rgba(13, 17, 24, 0.75);
     backdrop-filter: blur(16px);
@@ -72,34 +92,35 @@
   }
 }
 
-/* Markdown formatting in AI responses */
+/* Markdown formatting in AI responses with responsive table wrappers */
 .markdown-body {
   line-height: 1.7;
   font-size: 0.95rem;
+  word-break: break-word;
 }
 
 .markdown-body h1 {
-  @apply text-xl font-heading font-bold text-white mt-5 mb-3 pb-2 border-b border-slate-800;
+  @apply text-lg sm:text-xl font-heading font-bold text-white mt-5 mb-3 pb-2 border-b border-slate-800;
 }
 
 .markdown-body h2 {
-  @apply text-lg font-heading font-semibold text-slate-100 mt-4 mb-2;
+  @apply text-base sm:text-lg font-heading font-semibold text-slate-100 mt-4 mb-2;
 }
 
 .markdown-body h3 {
-  @apply text-base font-heading font-semibold text-slate-200 mt-3 mb-2;
+  @apply text-sm sm:text-base font-heading font-semibold text-slate-200 mt-3 mb-2;
 }
 
 .markdown-body p {
-  @apply mb-3 text-slate-300;
+  @apply mb-3 text-slate-300 leading-relaxed text-sm sm:text-base;
 }
 
 .markdown-body ul {
-  @apply list-disc list-inside mb-3 space-y-1 text-slate-300;
+  @apply list-disc list-inside mb-3 space-y-1 text-slate-300 text-sm sm:text-base;
 }
 
 .markdown-body ol {
-  @apply list-decimal list-inside mb-3 space-y-1 text-slate-300;
+  @apply list-decimal list-inside mb-3 space-y-1 text-slate-300 text-sm sm:text-base;
 }
 
 .markdown-body li > p {
@@ -107,19 +128,22 @@
 }
 
 .markdown-body blockquote {
-  @apply border-l-2 border-cyan-500 pl-4 py-1 my-3 bg-cyan-950/20 text-slate-300 rounded-r-md italic;
+  @apply border-l-2 border-cyan-500 pl-4 py-1 my-3 bg-cyan-950/20 text-slate-300 rounded-r-md italic text-xs sm:text-sm;
 }
 
 .markdown-body table {
-  @apply w-full text-left my-4 border-collapse text-sm rounded-lg overflow-hidden border border-slate-800;
+  @apply w-full text-left my-4 border-collapse text-xs sm:text-sm rounded-lg overflow-hidden border border-slate-800;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .markdown-body th {
-  @apply bg-slate-900/90 text-slate-200 px-4 py-2.5 font-semibold border-b border-slate-800;
+  @apply bg-slate-900/90 text-slate-200 px-3 sm:px-4 py-2 sm:py-2.5 font-semibold border-b border-slate-800 whitespace-nowrap;
 }
 
 .markdown-body td {
-  @apply px-4 py-2 border-b border-slate-800/60 text-slate-300;
+  @apply px-3 sm:px-4 py-1.5 sm:py-2 border-b border-slate-800/60 text-slate-300;
 }
 
 .markdown-body tr:nth-child(even) {
@@ -127,7 +151,7 @@
 }
 
 .markdown-body code:not(pre code) {
-  @apply bg-slate-800/80 text-cyan-300 px-1.5 py-0.5 rounded text-xs font-mono border border-slate-700/50;
+  @apply bg-slate-800/80 text-cyan-300 px-1.5 py-0.5 rounded text-xs font-mono border border-slate-700/50 break-words;
 }
 
 /* Blinking cursor for streaming */

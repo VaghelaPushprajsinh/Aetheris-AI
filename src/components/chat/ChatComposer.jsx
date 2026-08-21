@@ -152,7 +152,7 @@ export default function ChatComposer() {
 
   return (
     <div 
-      className="sticky bottom-0 z-20 w-full bg-gradient-to-t from-dark-950 via-dark-950/95 to-transparent pt-4 pb-4 px-4 sm:px-6"
+      className="sticky bottom-0 z-20 w-full bg-gradient-to-t from-dark-950 via-dark-950/95 to-transparent pt-2 sm:pt-4 pb-3 sm:pb-4 pb-safe px-2.5 sm:px-6"
       onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
       onDragLeave={() => setIsDragOver(false)}
       onDrop={handleDrop}
@@ -161,8 +161,8 @@ export default function ChatComposer() {
         
         {/* Drag & Drop Visual Overlay */}
         {isDragOver && (
-          <div className="mb-3 p-6 rounded-2xl border-2 border-dashed border-cyan-400 bg-cyan-950/40 text-center animate-pulse">
-            <p className="text-sm font-semibold text-cyan-300">Drop files here to analyze (PDF, CSV, JSON, TXT, Images)</p>
+          <div className="mb-3 p-4 sm:p-6 rounded-2xl border-2 border-dashed border-cyan-400 bg-cyan-950/40 text-center animate-pulse">
+            <p className="text-xs sm:text-sm font-semibold text-cyan-300">Drop files here to analyze (PDF, CSV, JSON, TXT, Images)</p>
           </div>
         )}
 
@@ -172,14 +172,14 @@ export default function ChatComposer() {
             {uploadedFiles.map(file => (
               <div 
                 key={file.id}
-                className="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-dark-850 border border-dark-borderLight text-xs text-slate-200 shadow-md group"
+                className="flex items-center space-x-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-dark-850 border border-dark-borderLight text-xs text-slate-200 shadow-md group"
               >
                 {file.base64 && file.type?.startsWith('image/') ? (
                   <img src={file.base64} alt={file.name} className="w-5 h-5 rounded object-cover" />
                 ) : (
                   <FileText className="w-3.5 h-3.5 text-cyan-400" />
                 )}
-                <span className="truncate max-w-[140px] font-medium">{file.name}</span>
+                <span className="truncate max-w-[110px] sm:max-w-[140px] font-medium">{file.name}</span>
                 <button
                   onClick={() => removeUploadedFile(file.id)}
                   className="p-0.5 rounded-full hover:bg-dark-700 text-slate-400 hover:text-rose-400 transition-colors"
@@ -207,7 +207,7 @@ export default function ChatComposer() {
         `}>
 
           {/* Mode Tabs inside Composer */}
-          <div className="flex items-center justify-between px-3 pt-2.5 pb-1 border-b border-dark-border/40 overflow-x-auto text-[11px]">
+          <div className="flex items-center justify-between px-2.5 sm:px-3 pt-2 pb-1 border-b border-dark-border/40 overflow-x-auto text-[11px] no-scrollbar">
             <div className="flex items-center space-x-1">
               {APP_MODES.slice(0, 5).map(m => {
                 const isActive = activeMode === m.id;
@@ -216,7 +216,7 @@ export default function ChatComposer() {
                     key={m.id}
                     onClick={() => setActiveMode(m.id)}
                     className={`
-                      px-2.5 py-0.5 rounded-lg font-medium transition-colors shrink-0
+                      px-2 sm:px-2.5 py-0.5 rounded-lg font-medium transition-colors shrink-0
                       ${isActive 
                         ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' 
                         : 'text-slate-400 hover:text-slate-200 hover:bg-dark-800'}
@@ -230,7 +230,7 @@ export default function ChatComposer() {
 
             {/* Voice auto-send indicator */}
             {isRecording && (
-              <div className="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-rose-950/80 border border-rose-500/40 text-rose-300 text-[10px] animate-pulse">
+              <div className="flex items-center space-x-1 px-2 py-0.5 rounded-full bg-rose-950/80 border border-rose-500/40 text-rose-300 text-[10px] animate-pulse shrink-0 ml-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
                 <span>Auto-Send ON</span>
               </div>
@@ -238,7 +238,7 @@ export default function ChatComposer() {
           </div>
 
           {/* Input Textarea */}
-          <div className="px-4 py-2.5">
+          <div className="px-3 sm:px-4 py-2 sm:py-2.5">
             <textarea
               ref={textareaRef}
               value={input}
@@ -246,12 +246,12 @@ export default function ChatComposer() {
               onKeyDown={handleKeyDown}
               placeholder={getPlaceholder()}
               rows={1}
-              className="w-full bg-transparent text-sm sm:text-base text-white placeholder-slate-500 focus:outline-none resize-none max-h-[220px] overflow-y-auto leading-relaxed"
+              className="w-full bg-transparent text-sm sm:text-base text-white placeholder-slate-500 focus:outline-none resize-none max-h-[180px] sm:max-h-[220px] overflow-y-auto leading-relaxed"
             />
           </div>
 
           {/* Composer Footer Actions */}
-          <div className="px-3 pb-2.5 flex items-center justify-between">
+          <div className="px-2.5 sm:px-3 pb-2 sm:pb-2.5 flex items-center justify-between">
             
             {/* Left Tools: Attachment + Voice */}
             <div className="flex items-center space-x-1">
@@ -291,7 +291,7 @@ export default function ChatComposer() {
               <button
                 type="button"
                 onClick={() => setVoiceModalOpen(true)}
-                className="hidden sm:flex items-center space-x-1 px-2.5 py-1 rounded-xl text-[11px] font-mono text-indigo-300 bg-indigo-950/40 border border-indigo-800/40 hover:bg-indigo-900/50 transition-colors"
+                className="flex items-center space-x-1 px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-mono text-indigo-300 bg-indigo-950/40 border border-indigo-800/40 hover:bg-indigo-900/50 transition-colors"
                 title="Hands-free Voice HUD"
               >
                 <Sparkles className="w-3 h-3 text-indigo-400 animate-pulse" />
