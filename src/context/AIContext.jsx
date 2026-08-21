@@ -1,11 +1,14 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { ApiService } from '../services/api';
 import { useProject } from './ProjectContext';
+import { useAuth } from './AuthContext';
 
 const AIContext = createContext();
 
 export function AIProvider({ children }) {
   const { activeProject } = useProject();
+  const { user } = useAuth();
+  const prevUserIdRef = useRef(user?.id);
 
   // State
   const [conversations, setConversations] = useState([]);
@@ -59,6 +62,19 @@ export function AIProvider({ children }) {
   useEffect(() => {
     loadConversations();
   }, [loadConversations]);
+
+  // When user logs in or logs out, start fresh session without leaking previous conversations
+  useEffect(() => {
+    if (prevUserIdRef.current !== user?.id) {
+      prevUserIdRef.current = user?.id;
+      setMessages([]);
+      setUploadedFiles([]);
+      setIsStreaming(false);
+      setStreamingText('');
+      setStreamingThought('');
+      createNewConversation('chat');
+    }
+  }, [user?.id]);
 
   // Load selected conversation
   const selectConversation = (id) => {
