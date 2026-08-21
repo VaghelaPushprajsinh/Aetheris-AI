@@ -3,9 +3,10 @@ import {
   Menu, Sparkles, ChevronDown, Check, Share2, 
   Download, MessageSquare, Search, Compass, Bot, 
   Code, Image as ImageIcon, Zap, Brain, Wand2, Sun, Moon,
-  Volume2, VolumeX
+  Volume2, VolumeX, LogIn, LogOut, User, ShieldCheck, Settings
 } from 'lucide-react';
 import { useAI } from '../../context/AIContext';
+import { useAuth } from '../../context/AuthContext';
 import { useProject } from '../../context/ProjectContext';
 import { useTheme } from '../../context/ThemeContext';
 import { MODELS, APP_MODES } from '../../data/modelInfo';
@@ -20,12 +21,16 @@ export default function TopHeader({ onOpenMobileSidebar }) {
     setShareModalOpen,
     activeConversation,
     voiceAutoRead,
-    setVoiceAutoRead
+    setVoiceAutoRead,
+    setSettingsOpen,
+    setAdminOpen
   } = useAI();
 
+  const { user, logout, setAuthModalOpen, setAuthMode, setPricingModalOpen } = useAuth();
   const { activeProject } = useProject();
   const { theme, toggleTheme } = useTheme();
   const [modelDropdownOpen, setModelDropdownOpen] = useState(false);
+  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
   const currentModel = MODELS.find(m => m.id === selectedModel) || MODELS[0];
 
@@ -49,6 +54,16 @@ export default function TopHeader({ onOpenMobileSidebar }) {
     } else {
       Speech.speak("Voice output enabled.");
     }
+  };
+
+  const handleOpenLogin = () => {
+    setAuthMode('login');
+    setAuthModalOpen(true);
+  };
+
+  const handleOpenSignUp = () => {
+    setAuthMode('signup');
+    setAuthModalOpen(true);
   };
 
   return (
@@ -171,7 +186,7 @@ export default function TopHeader({ onOpenMobileSidebar }) {
         })}
       </div>
 
-      {/* Right: Actions */}
+      {/* Right: Actions & User Auth */}
       <div className="flex items-center space-x-2">
         {/* Voice Auto-Read Aloud Toggle */}
         <button
@@ -187,6 +202,7 @@ export default function TopHeader({ onOpenMobileSidebar }) {
           <span className="hidden sm:inline">{voiceAutoRead ? "Voice ON" : "Voice OFF"}</span>
         </button>
 
+        {/* Share Button */}
         <button
           onClick={() => setShareModalOpen(true)}
           className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-dark-900 border border-dark-border text-xs text-slate-300 hover:text-white hover:border-cyan-500/40 transition-colors shadow-sm"
@@ -196,6 +212,7 @@ export default function TopHeader({ onOpenMobileSidebar }) {
           <span className="hidden sm:inline">Share</span>
         </button>
 
+        {/* Theme Toggle */}
         <button
           onClick={toggleTheme}
           className="p-2 rounded-xl bg-dark-900 border border-dark-border text-slate-400 hover:text-white hover:border-cyan-500/40 transition-colors shadow-sm"
@@ -203,6 +220,101 @@ export default function TopHeader({ onOpenMobileSidebar }) {
         >
           {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-cyan-400" />}
         </button>
+
+        {/* User Login / Logout Control */}
+        {user?.isGuest ? (
+          <div className="flex items-center space-x-1.5 ml-1">
+            <button
+              onClick={handleOpenLogin}
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-xs font-semibold text-cyan-300 transition-colors shadow-sm"
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              <span>Log In</span>
+            </button>
+            <button
+              onClick={handleOpenSignUp}
+              className="hidden sm:flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-xs font-semibold text-white shadow-glow-cyan transition-all"
+            >
+              <span>Sign Up</span>
+            </button>
+          </div>
+        ) : (
+          <div className="relative ml-1">
+            <button
+              onClick={() => setUserDropdownOpen(!userDropdownOpen)}
+              className="flex items-center space-x-2 p-1 pl-2 rounded-xl bg-dark-900 border border-dark-border hover:border-cyan-500/40 transition-colors group"
+            >
+              <span className="text-xs font-medium text-slate-200 hidden md:inline max-w-[100px] truncate">
+                {user?.name || 'User'}
+              </span>
+              <img
+                src={user?.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'}
+                alt={user?.name || 'User'}
+                className="w-7 h-7 rounded-lg object-cover border border-cyan-500/40 shadow-sm"
+              />
+              <ChevronDown className="w-3 h-3 text-slate-500 group-hover:text-slate-300" />
+            </button>
+
+            {/* Profile Dropdown Menu */}
+            {userDropdownOpen && (
+              <>
+                <div 
+                  className="fixed inset-0 z-40" 
+                  onClick={() => setUserDropdownOpen(false)} 
+                />
+                <div className="absolute right-0 top-full mt-2 w-64 glass-dropdown rounded-2xl p-2 z-50 shadow-2xl border border-dark-border animate-in fade-in zoom-in-95 duration-150">
+                  <div className="px-3 py-2.5 border-b border-dark-border/80">
+                    <p className="text-xs font-semibold text-white truncate">{user?.name}</p>
+                    <p className="text-[11px] text-slate-400 font-mono truncate">{user?.email}</p>
+                    <div className="mt-1.5">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-950/60 text-cyan-300 border border-cyan-800/40">
+                        {user?.tier || 'Pro AI Explorer'}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-1 space-y-0.5">
+                    <button
+                      onClick={() => { setSettingsOpen(true); setUserDropdownOpen(false); }}
+                      className="w-full text-left px-2.5 py-2 rounded-xl text-xs text-slate-300 hover:bg-dark-800 hover:text-white flex items-center space-x-2.5 transition-colors"
+                    >
+                      <Settings className="w-3.5 h-3.5 text-indigo-400" />
+                      <span>Settings & Memory</span>
+                    </button>
+
+                    <button
+                      onClick={() => { setPricingModalOpen(true); setUserDropdownOpen(false); }}
+                      className="w-full text-left px-2.5 py-2 rounded-xl text-xs text-slate-300 hover:bg-dark-800 hover:text-cyan-300 flex items-center space-x-2.5 transition-colors"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                      <span>Upgrade Plan</span>
+                    </button>
+
+                    {user?.role === 'admin' && (
+                      <button
+                        onClick={() => { setAdminOpen(true); setUserDropdownOpen(false); }}
+                        className="w-full text-left px-2.5 py-2 rounded-xl text-xs text-amber-300 hover:bg-amber-500/10 flex items-center space-x-2.5 transition-colors"
+                      >
+                        <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+                        <span>Admin Diagnostics</span>
+                      </button>
+                    )}
+
+                    <div className="h-px bg-dark-border/80 my-1" />
+
+                    <button
+                      onClick={() => { logout(); setUserDropdownOpen(false); }}
+                      className="w-full text-left px-2.5 py-2 rounded-xl text-xs text-rose-400 hover:bg-rose-500/10 flex items-center space-x-2.5 transition-colors font-medium"
+                    >
+                      <LogOut className="w-3.5 h-3.5 text-rose-400" />
+                      <span>Log Out</span>
+                    </button>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        )}
       </div>
 
     </header>
